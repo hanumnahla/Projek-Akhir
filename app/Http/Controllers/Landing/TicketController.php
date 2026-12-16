@@ -14,6 +14,7 @@ use Throwable;
 
 class TicketController extends Controller
 {
+    
     public function index()
     {
         $tikets = DB::table('registrations')
@@ -26,21 +27,18 @@ class TicketController extends Controller
                 'registrations.registration_code',
                 'registrations.registration_status',
                 'registrations.registered_at',
-
                 'events.name as nama_event',
                 'events.event_date as tanggal_event',
                 'events.location as lokasi',
-                'events.price',
-
                 'tickets.ticket_code',
                 'tickets.qr_code',
                 'tickets.ticket_status',
-
                 'payments.amount as total',
                 'payments.payment_method as metode_pembayaran',
                 'payments.payment_status'
             )
-            ->latest('registrations.registered_at')
+            ->orderByDesc('registrations.registered_at')
+            ->orderByDesc('tickets.id')
             ->get();
 
         return view('landing.tiket', compact('tikets'));
