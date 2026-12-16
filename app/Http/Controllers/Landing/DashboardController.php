@@ -51,23 +51,22 @@ class DashboardController extends Controller
 
         // Gambar kategori
         $gambarKategori = [
-            'Seminar' => 'cat-seminar.png',
-            'Workshop' => 'cat-workshop.png',
-            'Webinar' => 'cat-webinar.png',
-            'Kompetisi' => 'cat-kompetisi.png',
-            'Hiburan' => 'cat-hiburan.png',
-            'Gathering' => 'cat-gathering.png',
+            'Seminar' => 'seminar.jpg',
+            'Workshop' => 'workshop.jpg',
+            'Webinar' => 'webinar.jpg',
+            'Kompetisi' => 'kompetisi.jpg',
+            'Hiburan' => 'hiburan.jpg',
+            'Gathering' => 'gathering.jpg',
         ];
 
         // Ambil kategori induk dari database
-        $kategori = Category::whereNull('parent_id')
+            $kategori = Category::whereNull('parent_id')
             ->orderBy('name')
             ->get()
             ->map(function ($category) use ($gambarKategori) {
                 return [
                     'judul' => $category->name,
-                    'img' => $gambarKategori[$category->name]
-                        ?? 'cat-default.png',
+                    'img' => $gambarKategori[$category->name] ?? 'seminar.jpg',
                 ];
             })->toArray();
 

@@ -1,3 +1,4 @@
+
 @extends('landing.layouts.app')
 
 @section('title', 'Dashboard Landing')
@@ -80,6 +81,7 @@
 
         <!-- BLOK EVENT -->
         @foreach ($blokEvent as [$id, $label, $judul, $daftar, $link])
+
             @if (count($daftar))
                 <section id="{{ $id }}" class="shop-area pt-60 pb-30 p-relative">
                     <div class="container">
@@ -108,8 +110,8 @@
             @endif
 
 
+            <!-- KATEGORI EVENT -->
             @if ($id === 'gratis')
-                <!-- KATEGORI EVENT -->
                 <section id="kategori-event" class="shop-area pt-60 pb-30">
                     <div class="container">
 
@@ -126,8 +128,11 @@
                                 <a href="{{ url('/events') }}?kategori={{ urlencode($kat['judul']) }}"
                                     class="col-2 flex-shrink-0 text-center text-dark text-decoration-none">
 
-                                    <img src="{{ asset('img/categories/' . $kat['img']) }}" alt="{{ $kat['judul'] }}"
-                                        width="62" height="62" class="rounded">
+                                    <img src="{{ asset('storage/categories/' . $kat['img']) }}"
+                                        alt="{{ $kat['judul'] }}"
+                                        width="62"
+                                        height="62"
+                                        class="rounded">
 
                                     <h6 class="mt-2">{{ $kat['judul'] }}</h6>
 
@@ -135,9 +140,11 @@
                             @endforeach
 
                         </div>
+
                     </div>
                 </section>
             @endif
+
         @endforeach
 
 
@@ -160,8 +167,8 @@
                             </h2>
                         </div>
 
-                        <div class="feature-box text-left wow fadeInDown animated" data-animation="fadeInDown animated"
-                            data-delay=".2s">
+                        <div class="feature-box text-left wow fadeInDown animated"
+                            data-animation="fadeInDown animated" data-delay=".2s">
 
                             <div class="icon">
                                 <i class="far fa-ticket-alt"></i>
@@ -174,8 +181,8 @@
                         </div>
 
 
-                        <div class="feature-box text-left wow fadeInDown animated" data-animation="fadeInDown animated"
-                            data-delay=".3s">
+                        <div class="feature-box text-left wow fadeInDown animated"
+                            data-animation="fadeInDown animated" data-delay=".3s">
 
                             <div class="icon">
                                 <i class="fal fa-map-marker-alt"></i>
@@ -188,8 +195,8 @@
                         </div>
 
 
-                        <div class="feature-box text-left wow fadeInDown animated" data-animation="fadeInDown animated"
-                            data-delay=".4s">
+                        <div class="feature-box text-left wow fadeInDown animated"
+                            data-animation="fadeInDown animated" data-delay=".4s">
 
                             <div class="icon">
                                 <i class="fal fa-globe"></i>
@@ -202,8 +209,8 @@
                         </div>
 
 
-                        <div class="feature-box text-left wow fadeInDown animated" data-animation="fadeInDown animated"
-                            data-delay=".5s">
+                        <div class="feature-box text-left wow fadeInDown animated"
+                            data-animation="fadeInDown animated" data-delay=".5s">
 
                             <div class="icon">
                                 <i class="fal fa-home"></i>
